@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "devin": {
+    "org_id": "org_W3jq5D3faG70q1dy"
+  },
+  "shell": {
+    "setup_complete": true
+  },
+  "read_config_from": {
+    "claude": true
+  },
+  "theme_mode": "dark",
+  "permissions": {
+    "allow": [
+      "Write(/dev/null)",
+      "Write(/private/tmp)",
+      "Read(~/dev/frontyard)",
+      "Write(~/dev/devenv-setup)",
+      "Fetch(domain:app.devin.ai)",
+      "Fetch(domain:github.com)"
+    ]
+  }
+}
+
