@@ -47,6 +47,11 @@ function yarn_patch
     yarn patch-commit -s $patch_path
 end
 
+function mkcd
+    set new_dir_name $argv[1]
+    mkdir -p -- $new_dir_name; and cd -- $new_dir_name
+end
+
 function gu
     set branch_name $argv[1]
 
@@ -57,6 +62,12 @@ function gu
     echo "Updating $(colors yellow $branch_name)..."
 
     update_branch $branch_name
+end
+
+function statsig_key
+    set secret_json (op item get "Statsig Console Key" --vault Private --format json)
+    set -gx STATSIG_KEY (echo $secret_json | jq --raw-output ".fields[] | select(.id == \"credential\") | .value")
+    echo $STATSIG_KEY
 end
 
 function default_branch
@@ -124,6 +135,9 @@ end
 set -gx XDG_CONFIG_HOME ~/.config
 set -gx FZF_DEFAULT_COMMAND 'rg --files --hidden --follow'
 
+set -gx ANDROID_HOME "$HOME/Library/Android/sdk"
+fish_add_path "$ANDROID_HOME/platform-tools"
+
 # Add the location for globally installed yarn binaries
 fish_add_path -gP "~/.yarn/bin"
 
@@ -157,3 +171,10 @@ if not contains $HOME/.local/bin $PATH
     set -gx PATH $HOME/.local/bin $PATH
 end
 # <<<< END MANAGED DEVIN BLOCK <<<<
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH
+
+# Added by Devin
+fish_add_path /Users/benjervis/.codeium/windsurf/bin
