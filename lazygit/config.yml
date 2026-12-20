@@ -1,9 +1,9 @@
 git:
   autoFetch: false
   fetchAll: false
-  pagers:
+  diffRenderers:
     - colorArg: always
-      pager: delta --dark --paging=never
+      command: delta --dark --paging=never
 gui:
   nerdFontsVersion: "3"
   showFileIcons: true
@@ -24,3 +24,12 @@ customCommands:
     context: localBranches
     description: Fetch and update branch
     loadingText: Updating selected branch
+  - key: C
+    context: localBranches
+    description: Checkout branch from remote
+    prompts:
+      - type: input
+        title: Remote branch name
+        key: BranchName
+        initialValue: ""
+    command: gcr {{.Form.BranchName}}
