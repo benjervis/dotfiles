@@ -22,10 +22,7 @@ return {
   -- },
   {
     "petertriho/nvim-scrollbar",
-    opts = true,
-    init = function()
-      require("scrollbar.handlers.search").setup()
-    end,
+    opts = {},
   },
   {
     "pmizio/typescript-tools.nvim",
